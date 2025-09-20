@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VB Codebase Formalizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VB Codebase Formalizer</h1>
+        </header>
+        
+        <main>
+            <section class="config-section">
+                <h2>Configuration</h2>
+                <div class="config-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ollama-url">Ollama URL:</label>
+                            <input type="text" id="ollama-url" placeholder="http://localhost:11434">
+                            <small>URL of your Ollama server</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="model-name">Model Name:</label>
+                            <input type="text" id="model-name" placeholder="qwen2.5-coder:3b">
+                            <small>Available model in Ollama</small>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="temperature">Temperature:</label>
+                            <input type="number" id="temperature" min="0" max="1" step="0.1" value="0.1">
+                            <small>0.0 = deterministic, 1.0 = creative</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="num-ctx">Context Size:</label>
+                            <input type="number" id="num-ctx" min="1024" max="32768" step="1024" value="4096">
+                            <small>Maximum tokens for context</small>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="max-chars">Max File Size:</label>
+                            <input type="number" id="max-chars" min="10000" max="1000000" step="10000" value="400000">
+                            <small>Maximum characters per file</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="prompt-path">Prompt File:</label>
+                            <input type="text" id="prompt-path" value="prompt.txt" readonly>
+                            <small>Path to prompt template</small>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="test-connection">Test Connection</button>
+                        <button id="save-config">Save Configuration</button>
+                        <button id="reset-config" class="secondary">Reset to Defaults</button>
+                    </div>
+                    <div id="connection-status"></div>
+                </div>
+            </section>
+
+            <section class="folder-section">
+                <h2>Select Folder</h2>
+                <div class="folder-input">
+                    <div id="drop-area">
+                        <p>Drag & drop a folder here</p>
+                        <p>or</p>
+                        <input type="file" id="folder-input" webkitdirectory directory multiple>
+                        <label for="folder-input">Select Folder</label>
+                    </div>
+                    <div id="folder-stats">
+                        <p>No folder selected</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="actions-section">
+                <button id="start-btn" disabled>Start Formalization</button>
+                <button id="cancel-btn" class="danger" disabled>Cancel Job</button>
+                <button id="download-btn" disabled>Download Results</button>
+                <button id="clear-results" class="secondary" disabled>Clear Results</button>
+            </section>
+
+            <section class="progress-section">
+                <h2>Progress</h2>
+                <div class="progress-container">
+                    <div id="progress-stats">
+                        <div class="stats-row">
+                            <span><strong>Files:</strong> <span id="processed-count">0</span>/<span id="total-count">0</span></span>
+                            <span><strong>Success:</strong> <span id="success-count">0</span></span>
+                            <span><strong>Failed:</strong> <span id="failed-count">0</span></span>
+                            <span><strong>Skipped:</strong> <span id="skipped-count">0</span></span>
+                        </div>
+                        <div class="stats-row">
+                            <span><strong>Speed:</strong> <span id="throughput">0</span> files/min</span>
+                            <span><strong>ETA:</strong> <span id="eta">--</span></span>
+                            <span><strong>Elapsed:</strong> <span id="elapsed">00:00</span></span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" style="width: 0%"></div>
+                        <div class="progress-text"><span id="progress-percent">0%</span></div>
+                    </div>
+                </div>
+                <div id="file-list"></div>
+            </section>
+
+            <section class="logs-section">
+                <h2>Logs</h2>
+                <div class="log-controls">
+                    <button id="toggle-logs" class="secondary">Show/Hide Logs</button>
+                    <button id="clear-logs" class="secondary">Clear Logs</button>
+                    <button id="export-logs" class="secondary" disabled>Export Logs</button>
+                    <button id="download-run-report" disabled>Download Report</button>
+                </div>
+                <div id="logs" class="hidden">
+                    <pre id="log-content"></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

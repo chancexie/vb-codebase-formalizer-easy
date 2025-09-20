@@ -1,0 +1,17 @@
+Job started: 2025-09-20T18:41:07.991828
+Model: qwen2.5-coder:3b
+Ollama URL: http://127.0.0.1:11434
+Files to process: 3
+
+Processing: vb_mock_project/Utilities.vb
+  SUCCESS: 10406ms
+Processing: vb_mock_project/ModuleCustomer.vb
+  SUCCESS: 10399ms
+Processing: vb_mock_project/OrderProcessor.vb
+  SUCCESS: 15037ms
+
+Job completed: 2025-09-20T18:41:43.840302
+Total files: 3
+Successful: 3
+Failed: 0
+Skipped: 0
